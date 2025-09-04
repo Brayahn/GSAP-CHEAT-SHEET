@@ -11,4 +11,6 @@ gsap.to('.box',{
    repeat: -1,
    yoyo: true,
    repeatDelay: 2
+   //stagger
+   //paused
 })
