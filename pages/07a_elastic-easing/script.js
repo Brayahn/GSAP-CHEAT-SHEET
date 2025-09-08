@@ -1,3 +1,46 @@
+import gsap from "gsap";
+
+{/**
+  
+ease: "elastic.in"      // stretches in, like it’s charging up  
+ease: "elastic.out"     // stretches past the target, then settles  
+ease: "elastic.inOut"   // elastic on both ends
+
+
+
+Let’s say you're working on a dashboard for a creative learning platform. Your team wants data visualizations to feel more playful and hand-crafted, not like typical sterile charts.
+
+Your challenge is to build a bar chart that:
+
+    Feels like it was drawn in a notebook
+    Animates with elastic feedback when the data loads
+    Makes the data feel alive and delightful
+
+Try to see how it feels or whether you think it’s even the best case to use elastic easing here. See yourself.
+
+
+ease: "elastic.out(1, 0.3)"
+As you can see, elastic accepts two arguments,
+
+    Amplitude (1)
+
+    It decides how far it stretches.
+
+    The higher the value, the bigger the wilder the overshoot.
+
+    Period (0.3)
+
+    It decides how fast it oscillates.
+
+    The smaller the value, the quicker the snapping.
+
+You can always keep experimenting to find the right feel for your animation
+
+
+
+
+  */}
+
 // Select the "Repeat" button
 const repeat = document.querySelector(".repeat");
 
@@ -47,6 +90,12 @@ function renderChart() {
     chart.appendChild(wrapper);
 
     // 👇 This is where GSAP animation will go later
+    gsap.to (bar, {
+      scaleY:1,
+      duration: 2,
+      ease: 'elastic.out(2, 1.25)',
+      delay: i * 0.1
+    })
   });
 }
 
