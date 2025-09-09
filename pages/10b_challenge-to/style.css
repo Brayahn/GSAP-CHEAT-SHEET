@@ -15,6 +15,7 @@
 
 .toast.one {
   background: linear-gradient(135deg, #00cec9, #0984e3);
+  opacity: 0;
 }
 
 .toast.two {

@@ -16,3 +16,21 @@ const animation = gsap.from ('.card', {
 repeat.addEventListener('click', ()=>{
     animation.restart()
 })
+
+
+
+{/***
+    
+    ✨ That’s where stagger comes in!
+
+When you're animating many elements, you don’t want to manually sequence them one by one.
+
+Stagger is GSAP’s way of automatically spacing animations,
+making a group of elements animate one after another beautifully — with just a single line of code.
+
+Simple to write
+Automatically spaces animation timing
+Works on any number of elements
+    
+    
+    */}
