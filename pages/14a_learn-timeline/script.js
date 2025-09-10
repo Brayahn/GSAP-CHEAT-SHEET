@@ -76,20 +76,44 @@ document
   .addEventListener("click", () => tl.restart());
 
 
+
+-----N/B
+.play()	Starts or resumes the animation from the current point.
+.pause()	Stops the animation where it is.
+.reverse()	Plays it backwards from the current point.
+.restart()	Starts the animation from the very beginning.
+
+
+
+
+
+
+
+
+------ABSOLUTE TIMINGS -------------
+const tl = gsap.timeline();
+
+tl.to(".box", { x: 300, duration: 1 }, 0); // starts at 0s
+tl.to(".circle", { y: 300, duration: 1 }, 2); // starts at 2s
+
+//The third parameter (like 0 or 2 above) is the absolute time (in seconds).
+
+
+
+
+
+------RELATIVE TIMINGS -------------
+import "./styles.css";
+import gsap from "gsap";
+
+const tl = gsap.timeline();
+
+tl.to(".box", { x: 300, duration: 1 }).to(
+  ".circle",
+  { y: 300, duration: 1 },
+  "+=3"
+); // starts 3s after .box finishes
+
+
     */}
 
-
-    // Create the timeline
-const tl = gsap.timeline({ paused: true }); // Start in paused mode!
-
-tl.fromTo(".box", { x: -300 }, { x: 300, duration: 5 });
-
-// Button triggers
-// The Play button triggers the timeline to start playing
-document.querySelector(".play-btn").addEventListener("click", () => tl.play());
-// The Pause button stops the animation right where it is:
-document.querySelector(".pause-btn").addEventListener("click", () => tl.pause());
-// The Reverse button plays the timeline backwards from the current position:
-document.querySelector(".reverse-btn").addEventListener("click", () => tl.reverse());
-// And the Restart button takes the timeline back to the start and plays it from the beginning:
-document.querySelector(".restart-btn").addEventListener("click", () => tl.restart());
